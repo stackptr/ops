@@ -166,7 +166,10 @@
       # flake.lock or ci.yml, which includes every flake update teleotrope
       # merges; elsewhere build (darwin) is skipped, which passes
       # (stackptr/rc#864)
-      ++ ["eval (darwin)" "build (darwin)"];
+      ++ ["eval (darwin)" "build (darwin)"]
+      # nix fmt; rc installs no commit hook, so this is the only check
+      # before merge
+      ++ ["lint"];
     # Created by hand (stackptr/rc#733, stackptr/rc#784)
     rulesetIds = {
       require_ci = 10414171;
